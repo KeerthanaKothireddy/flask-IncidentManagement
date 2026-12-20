@@ -84,3 +84,24 @@ stages:
               azureSubscription: $(azureServiceConnectionId)
               appName: $(webAppName)
               package: $(Pipeline.Workspace)/drop/$(Build.BuildId).zip
+          
+          - task: AzureAppServiceSettings@1
+            displayName: 'Update App Service Environment Variables'
+            inputs:
+              azureSubscription: $(azureServiceConnectionId)
+              appName: $(webAppName)
+              resourceGroupName: 'incidentmanagement'
+              # slotName: 'staging' # Optional: Target a specific deployment slot
+              appSettings: |
+                [
+                  {
+                    "name": "DATABASE_URL",
+                    "value": "$(DATABASE_URL)",
+                    "slotSetting": false
+                  },
+                  {
+                    "name": "JWT_SECRET_KEY",
+                    "value": "$(JWT_SECRET_KEY)",
+                    "slotSetting": true
+                  }
+                ]
