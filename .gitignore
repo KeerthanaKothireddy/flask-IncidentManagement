@@ -11,6 +11,7 @@ fastapienv/
 djangoenv/
 
 tests/
+pytest.ini
 
 # Python cache
 __pycache__/
